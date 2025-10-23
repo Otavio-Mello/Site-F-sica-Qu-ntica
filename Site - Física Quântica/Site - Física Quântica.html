@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física Quântica - Otávio De Mello</title>
+<script>
+// Navegação suave e menu ativo
+document.addEventListener('DOMContentLoaded', function() {
+    // Elementos
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    const backToTop = document.getElementById('backToTop');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    // Criar partículas animadas
+    createParticles();
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+            navbar.classList.add('scrolled');
+            backToTop.classList.add('visible');
+        } else {
+            navbar.classList.remove('scrolled');
+            backToTop.classList.remove('visible');
+        }
+        
+        // Atualizar link ativo na navegação
+        updateActiveNavLink();
+    });
+    
+    // Menu hamburger
+    hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+    
+    // Fechar menu ao clicar em um link
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        });
+    });
+    
+    // Botão voltar ao topo
+    backToTop.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    // Função para criar partículas
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Propriedades aleatórias
+            const size = Math.random() * 4 + 2;
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            const animationDelay = Math.random() * 6;
+            const animationDuration = Math.random() * 4 + 4;
+            
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.animationDelay = animationDelay + 's';
+            particle.style.animationDuration = animationDuration + 's';
+            
+            // Cores variadas
+            const colors = [
+                'rgba(83, 67, 255, 0.3)',
+                'rgba(157, 78, 221, 0.3)',
+                'rgba(199, 125, 255, 0.3)'
+            ];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            particlesContainer.appendChild(particle);
+        }
+    }
+    
+    // Atualizar partículas no resize
+    window.addEventListener('resize', function() {
+        const particlesContainer = document.getElementById('particles');
+        particlesContainer.innerHTML = '';
+        createParticles();
+    });
+    
+    // Função para atualizar link ativo
+    function updateActiveNavLink() {
+        const sections = document.querySelectorAll('section[id]');
+        const scrollPos = window.scrollY + 100;
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+            
+            if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }
+    
+    // Animação de entrada das seções
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animationDelay = '0s';
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    // Observar todas as seções
+    document.querySelectorAll('.section').forEach(section => {
+        observer.observe(section);
+    });
+    
+    // Efeito parallax sutil
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const parallaxElements = document.querySelectorAll('.quantum-visual, .wave-particle');
+        
+        parallaxElements.forEach(element => {
+            const speed = 0.1;
+            element.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+    });
+    
+    // Animação de hover nos cards
+    const cards = document.querySelectorAll('.principle-card, .app-card, .curiosity-card');
+    
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // Efeito de digitação no título principal (opcional)
+    function typewriterEffect(element, text, speed = 100) {
+        let i = 0;
+        element.innerHTML = '';
+        
+        function type() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+        
+        type();
+    }
+    
+    // Aplicar efeito de digitação no hero (descomente se desejar)
+    // const heroTitle = document.querySelector('.hero-content h2');
+    // if (heroTitle) {
+    //     typewriterEffect(heroTitle, 'Bem-vindo ao Mundo Quântico', 150);
+    // }
+    
+    // Smooth scroll polyfill para navegadores mais antigos
+    if (!('scrollBehavior' in document.documentElement.style)) {
+        const links = document.querySelectorAll('a[href^="#"]');
+        
+        links.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    const targetPosition = targetElement.offsetTop - 80;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    }
+    
+    // Adicionar classe de carregamento
+    window.addEventListener('load', function() {
+        document.body.classList.add('loaded');
+    });
+    
+    // Prevenção de FOUC (Flash of Unstyled Content)
+    document.documentElement.style.visibility = 'visible';
+});
+</script>
+
+
+<style>
+
+
+/* Reset e configurações base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0B0919 0%, #1a0b2e 50%, #16213e 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Partículas animadas de fundo */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(83, 67, 255, 0.3);
+    border-radius: 50%;
+    animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 80px 0 40px;
+    background: rgba(11, 9, 25, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #5343ff, #9d4edd, #c77dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 20px rgba(83, 67, 255, 0.5); }
+    to { text-shadow: 0 0 30px rgba(157, 78, 221, 0.8); }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #c77dff;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* Navegação */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(11, 9, 25, 0.95);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(83, 67, 255, 0.2);
+}
+
+.navbar.scrolled {
+    background: rgba(11, 9, 25, 0.98);
+    box-shadow: 0 2px 20px rgba(83, 67, 255, 0.1);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+    gap: 30px;
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(83, 67, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.nav-link:hover::before {
+    left: 100%;
+}
+
+.nav-link:hover {
+    color: #c77dff;
+    background: rgba(83, 67, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background: linear-gradient(45deg, #5343ff, #9d4edd);
+    color: white;
+}
+
+/* Hamburger menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #ffffff;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+/* Seções */
+.section {
+    padding: 100px 0;
+    position: relative;
+}
+
+.section.dark {
+    background: rgba(26, 11, 46, 0.3);
+}
+
+.section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    background: linear-gradient(45deg, #5343ff, #c77dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    max-width: 600px;
+    margin: 0 auto 50px;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação do átomo */
+.quantum-visual {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.atom {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.nucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #5343ff, #9d4edd);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px rgba(83, 67, 255, 0.8);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+.electron-orbit {
+    position: absolute;
+    border: 2px solid rgba(83, 67, 255, 0.3);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.orbit-1 {
+    width: 80px;
+    height: 80px;
+    animation: rotate 2s linear infinite;
+}
+
+.orbit-2 {
+    width: 120px;
+    height: 120px;
+    animation: rotate 3s linear infinite reverse;
+}
+
+.orbit-3 {
+    width: 160px;
+    height: 160px;
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.electron {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #c77dff;
+    border-radius: 50%;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(199, 125, 255, 0.8);
+}
+
+/* Seção O que é */
+.section-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.text-content h2 {
+    text-align: left;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+}
+
+.text-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+/* Animação onda-partícula */
+.wave-particle {
+    position: relative;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wave {
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #5343ff, #9d4edd, #5343ff, transparent);
+    border-radius: 2px;
+    animation: wave 2s ease-in-out infinite;
+    position: absolute;
+}
+
+@keyframes wave {
+    0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.7; }
+    50% { transform: scaleX(1.5) scaleY(3); opacity: 1; }
+}
+
+.particle {
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle, #c77dff, #5343ff);
+    border-radius: 50%;
+    position: absolute;
+    animation: particle 2s ease-in-out infinite;
+    box-shadow: 0 0 15px rgba(199, 125, 255, 0.8);
+}
+
+@keyframes particle {
+    0%, 100% { transform: translateX(-100px); opacity: 1; }
+    50% { transform: translateX(100px); opacity: 0.3; }
+}
+
+/* Grid de princípios */
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.principle-card {
+    background: rgba(83, 67, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(83, 67, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.principle-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(199, 125, 255, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.principle-card:hover::before {
+    left: 100%;
+}
+
+.principle-card:hover {
+    transform: translateY(-10px);
+    background: rgba(83, 67, 255, 0.15);
+    box-shadow: 0 20px 40px rgba(83, 67, 255, 0.2);
+}
+
+.principle-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+.principle-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #c77dff;
+    font-weight: 600;
+}
+
+.principle-card p {
+    font-size: 1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* Grid de aplicações */
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.app-card {
+    background: linear-gradient(145deg, rgba(83, 67, 255, 0.1), rgba(157, 78, 221, 0.1));
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(199, 125, 255, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.app-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(157, 78, 221, 0.3);
+}
+
+.app-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.app-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #5343ff;
+    font-weight: 600;
+}
+
+.app-card p {
+    font-size: 1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* Curiosidades */
+.curiosities-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.curiosity-card {
+    background: rgba(26, 11, 46, 0.5);
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 4px solid #c77dff;
+    position: relative;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.curiosity-card:hover {
+    transform: translateX(10px);
+    background: rgba(26, 11, 46, 0.7);
+    box-shadow: -5px 0 20px rgba(199, 125, 255, 0.2);
+}
+
+.curiosity-quote {
+    font-size: 4rem;
+    color: #5343ff;
+    opacity: 0.3;
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-family: serif;
+}
+
+.curiosity-card p {
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-top: 20px;
+    color: #ffffff;
+}
+
+/* Footer */
+.footer {
+    background: rgba(11, 9, 25, 0.9);
+    padding: 50px 0 20px;
+    border-top: 1px solid rgba(83, 67, 255, 0.2);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-section h3 {
+    color: #c77dff;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.contact-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-links a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid rgba(83, 67, 255, 0.3);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.contact-links a:hover {
+    background: rgba(83, 67, 255, 0.2);
+    color: #c77dff;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(83, 67, 255, 0.1);
+    opacity: 0.7;
+}
+
+/* Botão voltar ao topo */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(45deg, #5343ff, #9d4edd);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(83, 67, 255, 0.3);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 8px 25px rgba(83, 67, 255, 0.5);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: rgba(11, 9, 25, 0.98);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        backdrop-filter: blur(15px);
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-menu li {
+        margin: 10px 0;
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    .logo {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+        padding: 0 20px;
+    }
+    
+    .hero-content h2 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.1rem;
+        padding: 0 20px;
+    }
+    
+    .section h2 {
+        font-size: 2rem;
+    }
+    
+    .section-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .text-content h2 {
+        text-align: center;
+        font-size: 2rem;
+    }
+    
+    .principles-grid,
+    .applications-grid,
+    .curiosities-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .atom {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .orbit-1 { width: 60px; height: 60px; }
+    .orbit-2 { width: 90px; height: 90px; }
+    .orbit-3 { width: 120px; height: 120px; }
+    
+    .contact-links {
+        justify-content: center;
+    }
+    
+    .footer-content {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .logo {
+        font-size: 1.8rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    
+    .section {
+        padding: 60px 0;
+    }
+    
+    .principle-card,
+    .app-card {
+        padding: 30px 20px;
+    }
+    
+    .curiosity-card {
+        padding: 20px;
+    }
+    
+    .back-to-top {
+        width: 45px;
+        height: 45px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* Animações adicionais */
+.section {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideInUp 0.8s ease forwards;
+}
+
+@keyframes slideInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Melhorias de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Estados de foco para acessibilidade */
+.nav-link:focus,
+.contact-links a:focus,
+.back-to-top:focus {
+    outline: 2px solid #c77dff;
+    outline-offset: 2px;
+}
+
+
+</style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://lumi.new/lumi.ing/logo.png" />
+    <title>🪐 Dentro do Universo Quântico</title>
+    <meta name="description" content="Explore os mistérios invisíveis da matéria e energia através da Física Quântica">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+    <!-- Partículas animadas de fundo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🪐 Dentro do Universo Quântico</h1>
+            <p class="subtitle">Explorando os mistérios invisíveis da matéria e da energia</p>
+        </div>
+    </header>
+
+    <!-- Navegação fixa -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#inicio" class="nav-link">Início</a></li>
+                <li><a href="#o-que-e" class="nav-link">O que é Física Quântica</a></li>
+                <li><a href="#principios" class="nav-link">Princípios</a></li>
+                <li><a href="#aplicacoes" class="nav-link">Aplicações</a></li>
+                <li><a href="#curiosidades" class="nav-link">Curiosidades</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Seção Início -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Bem-vindo ao Mundo Quântico</h2>
+                    <p>Descubra os segredos mais profundos do universo, onde a realidade desafia nossa intuição e a ciência encontra a magia.</p>
+                    <div class="quantum-visual">
+                        <div class="atom">
+                            <div class="nucleus"></div>
+                            <div class="electron-orbit orbit-1">
+                                <div class="electron"></div>
+                            </div>
+                            <div class="electron-orbit orbit-2">
+                                <div class="electron"></div>
+                            </div>
+                            <div class="electron-orbit orbit-3">
+                                <div class="electron"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção O que é Física Quântica -->
+        <section id="o-que-e" class="section">
+            <div class="container">
+                <div class="section-content">
+                    <div class="text-content">
+                        <h2>O que é Física Quântica?</h2>
+                        <p>A Física Quântica estuda o comportamento das partículas que compõem o universo em nível subatômico. Ela mostra que a matéria e a energia se comportam de formas imprevisíveis, mudando nossa visão da realidade.</p>
+                        <p>Neste mundo microscópico, as leis da física clássica não se aplicam. Partículas podem existir em múltiplos estados simultaneamente, se teletransportar através de barreiras e se conectar instantaneamente através de vastas distâncias.</p>
+                    </div>
+                    <div class="visual-content">
+                        <div class="wave-particle">
+                            <div class="wave"></div>
+                            <div class="particle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Princípios -->
+        <section id="principios" class="section dark">
+            <div class="container">
+                <h2>Princípios da Física Quântica</h2>
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-icon">🌊</div>
+                        <h3>Dualidade Onda-Partícula</h3>
+                        <p>Partículas subatômicas podem se comportar tanto como ondas quanto como partículas, dependendo de como são observadas.</p>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-icon">❓</div>
+                        <h3>Princípio da Incerteza</h3>
+                        <p>Impossível determinar simultaneamente a posição exata e a velocidade de uma partícula. Heisenberg mostrou que a própria natureza é probabilística.</p>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-icon">⚡</div>
+                        <h3>Superposição</h3>
+                        <p>Partículas podem existir em múltiplos estados simultaneamente até serem observadas, quando "colapsam" para um estado definido.</p>
+                    </div>
+                    <div class="principle-card">
+                        <div class="principle-icon">🔗</div>
+                        <h3>Emaranhamento Quântico</h3>
+                        <p>Partículas podem se conectar de forma instantânea, independente da distância. Einstein chamou de "ação fantasmagórica à distância".</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Aplicações -->
+        <section id="aplicacoes" class="section">
+            <div class="container">
+                <h2>Aplicações da Física Quântica</h2>
+                <div class="applications-grid">
+                    <div class="app-card">
+                        <div class="app-icon">💻</div>
+                        <h3>Computadores Quânticos</h3>
+                        <p>Processamento exponencialmente mais rápido usando qubits que podem estar em superposição, revolucionando a computação.</p>
+                    </div>
+                    <div class="app-card">
+                        <div class="app-icon">🔐</div>
+                        <h3>Criptografia Quântica</h3>
+                        <p>Comunicação absolutamente segura usando propriedades quânticas para detectar qualquer tentativa de interceptação.</p>
+                    </div>
+                    <div class="app-card">
+                        <div class="app-icon">🏥</div>
+                        <h3>Tecnologia Médica</h3>
+                        <p>Ressonância magnética, tomografia por emissão de pósitrons e outras tecnologias salvam vidas diariamente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Curiosidades -->
+        <section id="curiosidades" class="section dark">
+            <div class="container">
+                <h2>Curiosidades Quânticas</h2>
+                <div class="curiosities-container">
+                    <div class="curiosity-card">
+                        <div class="curiosity-quote">"</div>
+                        <p>Um elétron pode estar em dois lugares ao mesmo tempo.</p>
+                    </div>
+                    <div class="curiosity-card">
+                        <div class="curiosity-quote">"</div>
+                        <p>A observação pode mudar o resultado de um experimento.</p>
+                    </div>
+                    <div class="curiosity-card">
+                        <div class="curiosity-quote">"</div>
+                        <p>Partículas emaranhadas se comunicam instantaneamente, mesmo separadas por anos-luz.</p>
+                    </div>
+                    <div class="curiosity-card">
+                        <div class="curiosity-quote">"</div>
+                        <p>No mundo quântico, o impossível se torna provável.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Criado por</h3>
+                    <p>Desenvolvedor Otávio De Mello</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <div class="contact-links">
+                        <a href="https://github.com/Otavio-Mello" target="_blank">GitHub</a>
+                        <a href="https://wa.me/5546999364515" target="_blank">WhatsApp</a>
+                        <a href="mailto:demellootavio3@gmail.com">E-mail</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dentro do Universo Quântico. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão voltar ao topo -->
+    <button class="back-to-top" id="backToTop">
+        <span>↑</span>
+    </button>
+
+    <script src="src/script.js"></script>
+</body>
+</html>
+
+
+
+</body>
+</html>
